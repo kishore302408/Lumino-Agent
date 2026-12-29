@@ -1,0 +1,81 @@
+{
+  "name": "lumina",
+  "productName": "Lumino Agent",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Lumino Agent — AI companion for chat, voice, image and video, with optional local desktop access.",
+  "author": "Lumino Agent contributors",
+  "license": "MIT",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "agent": "node agent/bridge.mjs",
+    "prepare:standalone": "node scripts/prepare-standalone.mjs",
+    "build:desktop": "next build && node scripts/prepare-standalone.mjs",
+    "electron": "electron .",
+    "dist": "next build && node scripts/prepare-standalone.mjs && electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "next": "16.4.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "three": "https://registry.npmjs.org/three/-/three-0.180.0.tgz"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "electron": "^45.2.3",
+    "electron-builder": "^26.18.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.5",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "build": {
+    "appId": "com.lumina.luminoagent",
+    "productName": "Lumino Agent",
+    "copyright": "© 2026 Lumino Agent",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": ".next/standalone",
+        "to": "runtime",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "afterPack": "scripts/after-pack.cjs",
+    "asar": false,
+    "win": {
+      "icon": "electron/icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lumino Agent",
+      "displayLanguageSelector": false,
+      "runAfterFinish": true
+    },
+    "compression": "normal",
+    "npmRebuild": false
+  }
+}
